@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Parabéns 🎉</title>
+
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    font-family: Arial, sans-serif;
+}
+
+.box {
+    width: 350px;
+    height: 250px;
+    background: #191919;
+    color: white;
+    border-radius: 10px;
+    font-size: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    text-align: center;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: space-around;
+    width: 150px;
+    margin-top: 20px;
+}
+
+button {
+    width: 60px;
+    height: 30px;
+    border-radius: 5px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Mensagem escondida */
+#parabens {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+    <p id="pergunta">C*zinho hoje?</p>
+
+    <div class="buttons-container" id="botoes">
+        <button id="sim">Sim</button>
+        <button id="no">Não</button>
+    </div>
+
+    <div id="parabens">
+        🎉🎉🎉<br><br>
+        <strong>PARABÉNS!</strong><br>
+        Você fez a escolha certa 😏❤️
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const simBtn = document.getElementById("sim");
+const box = document.getElementById("box");
+const pergunta = document.getElementById("pergunta");
+const botoes = document.getElementById("botoes");
+const parabens = document.getElementById("parabens");
+
+/* Botão NÃO foge */
+noBtn.style.position = "absolute";
+
+noBtn.addEventListener("mouseenter", () => {
+    const maxX = box.clientWidth - noBtn.offsetWidth;
+    const maxY = box.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+});
+
+/* Botão SIM mostra parabéns */
+simBtn.addEventListener("click", () => {
+    pergunta.style.display = "none";
+    botoes.style.display = "none";
+    parabens.style.display = "block";
+});
+</script>
+
+</body>
+</html>
